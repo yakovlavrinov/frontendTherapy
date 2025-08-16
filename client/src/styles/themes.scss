@@ -1,0 +1,60 @@
+/* Общий контракт переменных для всех тем:
+  --bg               - фон
+  --panel            - цвет панелей (например, карточек)
+  --text             - основной цвет текста
+  --primary          - основной цвет (главные кнопки, ссылки)
+  --secondary        - вторичный цвет (более спокойные элементы)
+  --accent           - акцент (декоративный, подчёркивающий)
+  --highlight        - подсветка (ховер, фокус и пр.)
+*/
+
+html.light {
+  --bg: #f5f3eb;
+  --panel: #ffffff;
+  --text: #2b2b2b;
+  --primary: #8b5e3c;
+  --secondary: #d6c8b3;
+  --accent: #d97706;
+  --highlight: #f3e1b0;
+}
+
+html.dark {
+  --bg: #1e1e1e;
+  --panel: #2c2c2c;
+  --text: #d4d4d4;
+  --primary: #569cd6;
+  --secondary: #373737;
+  --accent: #c586c0;
+  --highlight: #3a3a3a;
+}
+
+html.dim {
+  --bg: #1e293b;
+  --panel: #334155;
+  --text: #e2e8f0;
+  --primary: #3b82f6;
+  --secondary: #64748b;
+  --accent: #f59e0b;
+  --highlight: #475569;
+}
+
+html.cyberpunk {
+  --bg: #161013;
+  --panel: #0f1824;
+  --text: #02d7f2;
+  --primary: #ff00ff;
+  --secondary: #00ffff3a;
+  --accent: #ffef00;
+  --highlight: #7dbaf2;
+}
+
+html.skyrim {
+  --bg: #070707;
+  --panel: #4d4d4d77;
+  --text: #f8f8f8;
+  --primary: #6ca9ec;
+  --secondary: #4c566a;
+  --accent: #a17862;
+  --highlight: #a7bfc0;
+}
+

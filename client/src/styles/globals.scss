@@ -1,0 +1,29 @@
+@import "./variables.scss";
+@import "./themes.scss";
+
+:root {
+  font-family: var(--font-inter), sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background var(--transition), color var(--transition);
+}
+
+main {
+  min-height: calc(100vh - 12vh);
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 12vh);
+
+  div {
+    padding: 16px;
+  }
+}

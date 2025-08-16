@@ -1,0 +1,226 @@
+.container {
+  display: flex;
+  min-height: calc(100vh - 12vh);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: sans-serif;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    min-height: auto;
+  }
+}
+
+.sidebar {
+  width: 240px;
+  background-color: var(--panel);
+  padding: 1rem;
+  border-radius: 0 8px 8px 0;
+  border-right: 1px solid var(--secondary);
+
+  @media (max-width: 767px) {
+    width: 100%;
+    border-radius: 0 0 8px 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--secondary);
+    display: flex;
+    overflow-x: auto;
+    padding: 0.5rem;
+
+    /* Прокрутка скрыть, но чтобы был доступ к прокрутке */
+    -webkit-overflow-scrolling: touch;
+
+    /* Кнопки в ряд */
+    .categoryButton {
+      flex: 0 0 auto;
+      margin-right: 0.5rem;
+      margin-bottom: 0;
+    }
+  }
+}
+
+.sidebarTitle {
+  margin-bottom: 1rem;
+  color: var(--primary);
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+.categoryButton {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  background: none;
+  border: 1px solid var(--secondary);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--highlight);
+  }
+}
+
+.activeCategory {
+  background: var(--accent);
+  color: black;
+}
+
+.main {
+  flex: 1;
+  padding: 2rem;
+  background-color: var(--bg);
+
+  @media (max-width: 767px) {
+    padding: 1rem;
+  }
+}
+
+.questionCard {
+  background-color: var(--panel);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+
+  @media (max-width: 767px) {
+    padding: 1rem;
+  }
+}
+
+.progressBlock {
+  margin-bottom: 1rem;
+}
+
+.progressLabel {
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+.progressBarWrapper {
+  height: 6px;
+  background-color: var(--secondary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background-color: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.questionTitle {
+  margin: 1rem 0;
+  font-size: 1.25rem;
+}
+
+.optionsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.optionButton {
+  padding: 0.75rem 1rem;
+  background-color: transparent;
+  border: 1px solid var(--secondary);
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background-color: var(--highlight);
+  }
+}
+
+.correct {
+  background-color: #16a34a; // зеленый
+  color: white;
+}
+
+.incorrect {
+  background-color: #dc2626; // красный
+  color: white;
+}
+
+.navWrapper {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px; /* чтобы кнопки были с отступом */
+}
+
+.resultWrapper{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Новые стили для кнопок Prev и Restart */
+/* Стилистически очень похожи на nextButton */
+.prevButton,
+.restartButton,
+.nextButton {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background-color: var(--accent);
+    color: black;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.questionsScale {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dash {
+  position: relative;
+  width: 40px;
+  height: 8px;
+  background-color: grey;
+  transition: background-color 0.3s;
+}
+
+.dash__true {
+  background-color: #00ff28;
+  box-shadow: 2px 1px 10px rgba(0, 255, 40, 0.6);
+}
+
+.dash__false {
+  background-color: #ff003e;
+  box-shadow: 2px 1px 10px rgba(255, 0, 62, 0.6);
+}
+
+.dash__current::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -5px;
+  width: 50px;
+  height: 16px;
+  border: 2px solid yellow;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+  pointer-events: none;
+}
+
+

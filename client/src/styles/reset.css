@@ -1,0 +1,89 @@
+/* Reset.css */
+
+/* 1. Обнуляем все элементы */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. Основные настройки html/body */
+html {
+  font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 3. Текстовые элементы */
+h1, h2, h3, h4, h5, h6,
+p,
+blockquote,
+pre,
+button,
+input,
+textarea {
+  font-size: 1rem;
+  font-weight: normal;
+  font-family: inherit;
+}
+
+/* 4. Ссылки */
+a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* 5. Списки */
+ul,
+ol {
+  list-style: none;
+}
+
+/* 6. Формы */
+button,
+input,
+select,
+textarea {
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  color: inherit;
+}
+
+/* 7. Изображения */
+img,
+svg,
+picture {
+  max-width: 100%;
+  display: block;
+  vertical-align: middle;
+}
+
+/* 8. Таблицы */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+td,
+th {
+  padding: 0;
+}
+
+/* 9. Иконки / декоративные элементы */
+[aria-hidden="true"],
+[role="presentation"] {
+  display: none !important;
+}

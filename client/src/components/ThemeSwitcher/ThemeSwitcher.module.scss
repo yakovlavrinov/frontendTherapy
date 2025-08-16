@@ -1,0 +1,59 @@
+
+.customSelectWrapper {
+  position: relative;
+  width: 150px;
+}
+
+.selectButton {
+  padding: 0.5rem 1rem;
+  width: 150px;
+  border-radius: 1rem;
+  background-color: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+
+  &.open {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--panel);
+  border: 1px solid var(--text);
+  border-radius: 1rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  list-style: none;
+  z-index: 100;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.option {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: var(--text);
+
+  &:hover {
+    background-color: var(--secondary);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
