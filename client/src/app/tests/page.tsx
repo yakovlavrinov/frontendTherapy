@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Head from "next/head";
 import styles from "./TestPage.module.scss";
 import { CategoriesSidebar } from "src/components/CategoriesSidebar/CategoriesSidebar";
+import { QuestionProgress } from "src/components/QuestionProgress/QuestionProgress";
 
 type Question = {
   category: string;
@@ -220,7 +221,7 @@ export default function TestPage() {
 
       <CategoriesSidebar
         activeCategory={activeCategory}
-        setActiveCategory={(cat) => {
+        setActiveCategory={(cat: string) => {
           setActiveCategory(cat);
           setPage(1);
         }}
@@ -236,25 +237,8 @@ export default function TestPage() {
         ) : (
           <div className={styles.questionCard}>
             {/* Прогресс */}
-            <div className={styles.questionsScale}>
-              {questions.map((q, i) => {
-                const userAnswer = answers[i];
-                const isCorrect = userAnswer === q.answer;
-                return (
-                  <div
-                    key={i}
-                    className={`${styles.dash}
-                      ${userAnswer !== null
-                        ? isCorrect
-                          ? styles.dash__true
-                          : styles.dash__false
-                        : ""}
-                      ${i === currentIndex ? styles.dash__current : ""}
-                    `}
-                  />
-                );
-              })}
-            </div>
+            <QuestionProgress questions={questions} answers={answers} currentIndex={currentIndex}/>
+            
 
             {/* Вопрос */}
             <h3 className={styles.questionTitle}>{currentQuestion.question}</h3>
