@@ -238,8 +238,8 @@ export default function TestPage() {
           <div className={styles.questionCard}>
             {/* Прогресс */}
             <QuestionProgress questions={questions} answers={answers} currentIndex={currentIndex}/>
-            
-
+             <QuestionProgress questions={questions} answers={answers} currentIndex={currentIndex}/>
+ <QuestionProgress questions={questions} answers={answers} currentIndex={currentIndex}/>
             {/* Вопрос */}
             <h3 className={styles.questionTitle}>{currentQuestion.question}</h3>
             <div className={styles.optionsWrapper}>
